@@ -14,15 +14,14 @@ const fieldLabels = {
   budget: 'ご予算と目安',
   product: '商品名称',
   'product-url': '商品情報URL',
+  website: 'Webサイト URL',
   'sales-info': '販売をお考えの商品・サービス情報',
   message: 'ご質問・ご要望',
   'privacy-agree': '個人情報の取り扱いへの同意'
 };
 
-const requiredFields = [
-  'company', 'company-furigana', 'name', 'name-furigana', 'phone',
-  'email', 'address', 'request-type', 'service', 'product', 'privacy-agree'
-];
+const requiredFields = ['company', 'name', 'phone', 'email', 'request-type', 'service', 'privacy-agree'];
+const fullFormRequiredFields = ['company-furigana', 'name-furigana', 'address', 'product'];
 const requestTypes = ['new', 'renewal', 'operation', 'quote', 'contract', 'other'];
 const services = ['ec-shopify', 'ec-growth', 'marketplace', 'lp', 'ad', 'crm', 'ab-test', 'other'];
 
@@ -39,8 +38,10 @@ export async function onRequestPost({ request, env }) {
   }
 
   const fields = Object.fromEntries(Object.keys(fieldLabels).map(name => [name, form.get(name) ?? '']));
+  const isSharedModal = form.has('website');
   if (Object.values(fields).some(value => typeof value !== 'string') ||
       requiredFields.some(name => !fields[name].trim()) ||
+      (!isSharedModal && fullFormRequiredFields.some(name => !fields[name].trim())) ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email) ||
       !requestTypes.includes(fields['request-type']) ||
       !services.includes(fields.service) ||
@@ -55,7 +56,10 @@ export async function onRequestPost({ request, env }) {
     return Response.json({ ok: false, error: 'Server email configuration is missing' }, { status: 500 });
   }
 
-  const text = Object.entries(fieldLabels).map(([name, label]) => `■${label}\n${fields[name]}`).join('\n\n');
+  const text = Object.entries(fieldLabels)
+    .filter(([name]) => form.has(name))
+    .map(([name, label]) => `■${label}\n${fields[name]}`)
+    .join('\n\n');
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
