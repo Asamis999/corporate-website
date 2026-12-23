@@ -125,7 +125,6 @@ function generateInsightsClusterHtml(article, blocks) {
     <link rel="canonical" href="${canonicalUrl}">
 
     <link rel="stylesheet" href="/assets/css/template.css">
-    <link rel="stylesheet" href="/assets/css/header.css">
     <link rel="stylesheet" href="/assets/css/howto.css">
     <link rel="stylesheet" href="/assets/css/article-unified.css">
 
@@ -210,7 +209,6 @@ function generateInsightsPillarHtml(article, blocks) {
     <link rel="canonical" href="${canonicalUrl}">
 
     <link rel="stylesheet" href="/assets/css/template.css">
-    <link rel="stylesheet" href="/assets/css/header.css">
     <link rel="stylesheet" href="/assets/css/howto.css">
     <link rel="stylesheet" href="/assets/css/article-unified.css">
 

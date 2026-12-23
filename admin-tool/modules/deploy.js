@@ -61,11 +61,17 @@ async function deploy(siteRoot, cfProject) {
   }
 
   execSync(
-    `rsync -a --delete \
+    `rsync -a --delete --delete-excluded \
       --exclude='node_modules' \
       --exclude='.git' \
       --exclude='admin-tool' \
       --exclude='.wranglerignore' \
+      --exclude='netlify.toml' \
+      --exclude='netlify/' \
+      --exclude='*.old' \
+      --exclude='*.backup' \
+      --exclude='package.json' \
+      --exclude='package-lock.json' \
       ${siteRoot}/ ${tmpDir}/`,
     { stdio: 'pipe' }
   );
