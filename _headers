@@ -8,23 +8,26 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://a-inc.info; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
   Cache-Control: no-store
 
-/includes/*
-  Cache-Control: no-store
-
 /assets/images/*
+  ! Cache-Control
   Cache-Control: public, max-age=86400
 
 /assets/css/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/assets/js/*
+  ! Cache-Control
   Cache-Control: public, max-age=86400
 
 /assets/js/insights.js
+  ! Cache-Control
   Cache-Control: no-store
 
 /assets/js/howto.js
+  ! Cache-Control
   Cache-Control: no-store
 
 /assets/js/template.js
+  ! Cache-Control
   Cache-Control: no-store
-
-/assets/js/*
-  Cache-Control: public, max-age=86400

@@ -1,1 +1,14 @@
 /docs/* /docs/:splat 200
+/insights/ /howto/posts/insights/ 301
+/insights /howto/posts/insights/ 301
+/howto/posts/manual/base-operations/* /howto/posts/manual/wix1/ 301
+/howto/posts/manual/wix/wix3/* /howto/posts/manual/wix3/ 301
+/howto/posts/manual/wix/wix4/* /howto/posts/manual/wix4/ 301
+/howto/posts/manual/wix/wix5/* /howto/posts/manual/wix5/ 301
+/howto/posts/manual/wix/wix6/* /howto/posts/manual/wix6/ 301
+/howto/posts/manual/wix/wix7/* /howto/posts/manual/wix7/ 301
+/howto/article1/* /howto/posts/article/article1/ 301
+/howto/article2/* /howto/posts/article/article2/ 301
+/howto/article3/* /howto/posts/article/article3/ 301
+/howto/article4/* /howto/posts/article/article4/ 301
+/howto/article5/* /howto/posts/article/article5/ 301

@@ -760,8 +760,11 @@
           // 特別なリンク処理
           let linkPath = currentPath + '/';
           
+          if (currentPath === '/insights') {
+            linkPath = '/howto/posts/insights/';
+          }
           // postsセグメントの場合は全記事一覧ページへ
-          if (segment === 'posts') {
+          else if (segment === 'posts') {
             linkPath = '/howto/allpost/';
           } 
           // manualセグメントの場合はマニュアル一覧ページへ
