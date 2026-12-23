@@ -71,9 +71,9 @@ async function deploy(siteRoot, cfProject) {
   );
 
   const wrangler = spawnSync(
-    'npx',
-    ['wrangler', 'pages', 'deploy', tmpDir, '--project-name', cfProject, '--branch', 'main', '--commit-dirty=true'],
-    { cwd: ADMIN_TOOL_DIR, env: { ...process.env }, encoding: 'utf8' }
+    path.join(ADMIN_TOOL_DIR, 'node_modules', '.bin', 'wrangler'),
+    ['pages', 'deploy', tmpDir, '--project-name', cfProject, '--branch', 'main', '--commit-dirty=true'],
+    { cwd: tmpDir, env: { ...process.env }, encoding: 'utf8' }
   );
 
   const wranglerStdout = wrangler.stdout || '';
