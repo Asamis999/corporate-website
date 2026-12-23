@@ -2,7 +2,7 @@
 .modal {
   display: none;
   position: fixed;
-  z-index: 9999;
+  z-index: 10010;
   left: 0;
   top: 0;
   width: 100%;
@@ -33,6 +33,12 @@
 @keyframes slideIn {
   from { transform: translateY(-50px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+.contact-page.modal-content {
+  max-height: none;
+  overflow: visible;
+  animation: none;
 }
 
 .modal-header {

@@ -72,7 +72,7 @@
           // モーダルのCSSを確実に設定
           modalElement.style.display = 'none'; // 初期は非表示
           modalElement.style.position = 'fixed';
-          modalElement.style.zIndex = '9999';
+          modalElement.style.zIndex = '10010';
           modalElement.style.left = '0';
           modalElement.style.top = '0';
           modalElement.style.width = '100%';
@@ -153,7 +153,7 @@
         // モーダルがあれば直接表示
         modal.style.display = 'block';
         modal.style.position = 'fixed';
-        modal.style.zIndex = '9999';
+        modal.style.zIndex = '10010';
         modal.style.top = '0';
         modal.style.left = '0';
         modal.style.width = '100%';
@@ -180,7 +180,7 @@
           if (modalAfterLoad) {
             modalAfterLoad.style.display = 'block';
             modalAfterLoad.style.position = 'fixed';
-            modalAfterLoad.style.zIndex = '9999';
+            modalAfterLoad.style.zIndex = '10010';
             modalAfterLoad.style.top = '0';
             modalAfterLoad.style.left = '0';
             modalAfterLoad.style.width = '100%';
@@ -437,7 +437,7 @@
                   if (allCtaButtons.length > 0) {
                     allCtaButtons.forEach(button => {
                       // 一度だけ設定するためのチェック
-                      if (!button.hasAttribute('data-modal-listener')) {
+                      if (!button.hasAttribute('data-contact-page') && !button.hasAttribute('data-modal-listener')) {
                         button.setAttribute('data-modal-listener', 'true');
                         button.addEventListener('click', function(e) {
                           e.preventDefault();
@@ -465,7 +465,7 @@
                   if (footerContactLinks.length > 0) {
                     footerContactLinks.forEach(link => {
                       // 一度だけ設定するためのチェック
-                      if (!link.hasAttribute('data-modal-listener')) {
+                      if (!link.hasAttribute('data-contact-page') && !link.hasAttribute('data-modal-listener')) {
                         link.setAttribute('data-modal-listener', 'true');
                         link.addEventListener('click', function(e) {
                           e.preventDefault();
@@ -493,7 +493,7 @@
                   if (allContactLinks.length > 0) {
                     allContactLinks.forEach(link => {
                       // 二重登録防止とフッター以外のお問い合わせリンクの処理
-                      if (!link.closest('footer') && !link.hasAttribute('data-modal-listener')) {
+                      if (!link.closest('footer') && !link.hasAttribute('data-contact-page') && !link.hasAttribute('data-modal-listener')) {
                         link.setAttribute('data-modal-listener', 'true');
                         link.addEventListener('click', function(e) {
                           e.preventDefault();
