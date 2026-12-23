@@ -12,6 +12,10 @@ window.initContactModal = function() {
     console.error('モーダル要素が見つかりません');
     return;
   }
+
+  initContactForm(modal.querySelector('#contact-form'));
+  if (modal.dataset.modalInitialized) return;
+  modal.dataset.modalInitialized = 'true';
   
   // モーダル要素を見つけたらスタイルを確実に設定
   console.log('モーダル要素を見つけました', modal);
@@ -23,7 +27,7 @@ window.initContactModal = function() {
   modal.style.left = '0';
   modal.style.width = '100%';
   modal.style.height = '100%';
-  modal.style.zIndex = '9999';
+  modal.style.zIndex = '10010';
   modal.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
   modal.style.overflow = 'auto';
   
@@ -50,7 +54,7 @@ window.initContactModal = function() {
       modalElement.style.left = '0';
       modalElement.style.width = '100%';
       modalElement.style.height = '100%';
-      modalElement.style.zIndex = '9999';
+      modalElement.style.zIndex = '10010';
       modalElement.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
       modalElement.style.overflow = 'auto';
       
@@ -90,23 +94,25 @@ window.initContactModal = function() {
   console.log('モーダル初期化完了');
 };
 
-// ページ読み込み時に自動実行
-document.addEventListener('DOMContentLoaded', function() {
-  // モーダル初期化
-  window.initContactModal();
-  
-  // フォームの送信処理
-  const contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function(event) {
-      event.preventDefault();
-      
-      // バリデーション
-      if (validateForm()) {
-        sendFormData();
-      }
-    });
-  }
+function initContactForm(contactForm) {
+  if (!contactForm || contactForm.dataset.contactInitialized) return;
+  contactForm.dataset.contactInitialized = 'true';
+
+  const submitButton = contactForm.querySelector('.btn-submit');
+  const submitLabel = submitButton.textContent;
+  const modal = contactForm.closest('#contact-modal');
+  let submitting = false;
+  let submissionMessage;
+
+  contactForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    if (submitting) return;
+    if (submissionMessage) {
+      submissionMessage.remove();
+      submissionMessage = null;
+    }
+    if (validateForm()) sendFormData();
+  });
   
   // フォーム検証関数
   function validateForm() {
@@ -182,85 +188,76 @@ document.addEventListener('DOMContentLoaded', function() {
     return re.test(email);
   }
   
-  // フォームデータ送信関数
-  function sendFormData() {
+  async function sendFormData() {
     const formData = new FormData(contactForm);
-    const submitButton = contactForm.querySelector('.btn-submit');
-
-    // Netlify Formsに認識させるため form-name を補完
     if (!formData.get('form-name')) {
-      const formName = contactForm.getAttribute('name') || 'contact';
-      formData.append('form-name', formName);
+      formData.append('form-name', contactForm.getAttribute('name') || 'contact');
     }
-    
-    // 送信ボタンを非活性化
+
+    submitting = true;
     submitButton.disabled = true;
     submitButton.textContent = '送信中...';
 
-    const params = new URLSearchParams();
-    for (const [key, value] of formData.entries()) {
-      params.append(key, value);
-    }
-
     const actionUrl = contactForm.getAttribute('action') || window.location.pathname || '/';
 
-    fetch(actionUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded'
-      },
-      body: params.toString()
-    })
-      .then(() => {
-        // 送信成功
-        submitButton.textContent = '送信完了！';
-
-        window.alert('送信が完了しました。\n\nお問い合わせありがとうございます。内容を確認次第、担当者からご連絡いたします。');
-
-        // 送信成功メッセージ
-        const successMessage = document.createElement('div');
-        successMessage.className = 'success-message';
-        successMessage.textContent = 'お問い合わせありがとうございます。内容を確認次第、担当者からご連絡いたします。';
-        successMessage.style.color = '#28a745';
-        successMessage.style.marginTop = '15px';
-        successMessage.style.textAlign = 'center';
-        contactForm.appendChild(successMessage);
-
-        // フォームをクリア
-        contactForm.reset();
-
-        // 3秒後にモーダルを閉じる
-        setTimeout(() => {
-          closeModal();
-          submitButton.disabled = false;
-          submitButton.textContent = '内容を送信する';
-
-          // 成功メッセージを削除
-          successMessage.remove();
-        }, 3000);
-      })
-      .catch(error => {
-        // エラー時の処理
-        console.error('フォーム送信エラー:', error);
-        submitButton.textContent = 'エラーが発生しました';
-
-        // エラーメッセージ
-        const errorMessage = document.createElement('div');
-        errorMessage.className = 'error-message';
-        errorMessage.textContent = '送信に失敗しました。時間をおいて再度お試しください。';
-        errorMessage.style.color = '#dc3545';
-        errorMessage.style.marginTop = '15px';
-        errorMessage.style.textAlign = 'center';
-        contactForm.appendChild(errorMessage);
-
-        // 5秒後にボタンを元に戻す
-        setTimeout(() => {
-          submitButton.disabled = false;
-          submitButton.textContent = '内容を送信する';
-
-          // エラーメッセージを削除
-          errorMessage.remove();
-        }, 5000);
+    try {
+      const response = await fetch(actionUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: new URLSearchParams(formData).toString()
       });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      const message = showSubmissionMessage(
+        'success-message',
+        'お問い合わせありがとうございます。内容を確認次第、担当者からご連絡いたします。'
+      );
+      window.alert(`送信が完了しました。\n\n${message.textContent}`);
+      contactForm.reset();
+
+      if (modal) {
+        setTimeout(() => {
+          if (submissionMessage === message) {
+            window.closeModal();
+            message.remove();
+            submissionMessage = null;
+          }
+        }, 3000);
+      }
+    } catch (error) {
+      console.error('フォーム送信エラー:', error);
+      showSubmissionMessage('error-message', '送信に失敗しました。時間をおいて再度お試しください。');
+    } finally {
+      submitting = false;
+      submitButton.disabled = false;
+      submitButton.textContent = submitLabel;
+    }
   }
-});
+
+  function showSubmissionMessage(className, text) {
+    const message = document.createElement('div');
+    message.className = className;
+    message.setAttribute('role', className === 'error-message' ? 'alert' : 'status');
+    message.textContent = text;
+    contactForm.appendChild(message);
+    message.scrollIntoView({ block: 'nearest' });
+    submissionMessage = message;
+    return message;
+  }
+}
+
+function initContact() {
+  if (document.getElementById('contact-modal')) {
+    window.initContactModal();
+  } else {
+    initContactForm(document.getElementById('contact-form'));
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initContact);
+} else {
+  initContact();
+}

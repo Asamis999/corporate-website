@@ -34,7 +34,7 @@ window.convertContactLinksToModal = function() {
   // 各リンクをモーダル表示用に変更
   contactLinks.forEach((link, index) => {
     // 既にモーダルリンクになっている場合はスキップ
-    if (link.getAttribute('onclick') === 'openContactModal()') {
+    if (link.hasAttribute('data-contact-page') || link.getAttribute('onclick') === 'openContactModal()') {
       return;
     }
     

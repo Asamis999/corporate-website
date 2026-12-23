@@ -4,50 +4,132 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>お問い合わせ</title>
+  <link rel="stylesheet" href="/assets/css/template.css">
+  <link rel="stylesheet" href="/assets/css/modal.css">
+  <script src="/assets/js/modal.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>お問い合わせ</h1>
+  <main class="contact-page modal-content">
+    <div class="modal-header">
+      <h1 class="modal-title">お問い合わせ</h1>
+    </div>
+    <div class="modal-body">
+      <form id="contact-form" name="contact" method="post" action="/contact/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <div style="display: none;">
+          <label>Don't fill this out if you're human: <input name="bot-field"></label>
+        </div>
+        <div class="form-group">
+          <label for="company">会社名・組織名 <span class="required">*</span></label>
+          <input type="text" id="company" name="company" required placeholder="合同会社A">
+        </div>
 
-    <form name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input type="hidden" name="form-name" value="contact">
-      <p style="display:none;">
-        <label>Don’t fill this out if you’re human: <input name="bot-field"></label>
-      </p>
-      <input type="text" name="company">
-      <input type="text" name="company-furigana">
-      <input type="text" name="name">
-      <input type="text" name="name-furigana">
-      <input type="tel" name="phone">
-      <input type="email" name="email">
-      <input type="text" name="address">
-      <input type="text" name="chat">
-      <select name="request-type">
-        <option value="new">new</option>
-        <option value="renewal">renewal</option>
-        <option value="operation">operation</option>
-        <option value="quote">quote</option>
-        <option value="contract">contract</option>
-        <option value="other">other</option>
-      </select>
-      <select name="service">
-        <option value="ec-shopify">ec-shopify</option>
-        <option value="ec-growth">ec-growth</option>
-        <option value="marketplace">marketplace</option>
-        <option value="lp">lp</option>
-        <option value="ad">ad</option>
-        <option value="crm">crm</option>
-        <option value="ab-test">ab-test</option>
-        <option value="other">other</option>
-      </select>
-      <input type="text" name="deadline">
-      <input type="text" name="budget">
-      <input type="text" name="product">
-      <input type="url" name="product-url">
-      <textarea name="message"></textarea>
-      <textarea name="sales-info"></textarea>
-      <input type="checkbox" name="privacy-agree">
-    </form>
+        <div class="form-group">
+          <label for="company-furigana">ふりがな <span class="required">*</span></label>
+          <input type="text" id="company-furigana" name="company-furigana" required placeholder="ごうどうがいしゃえー">
+        </div>
+
+        <div class="form-group">
+          <label for="name">お名前 <span class="required">*</span></label>
+          <input type="text" id="name" name="name" required placeholder="山田 太郎">
+        </div>
+
+        <div class="form-group">
+          <label for="name-furigana">ふりがな <span class="required">*</span></label>
+          <input type="text" id="name-furigana" name="name-furigana" required placeholder="やまだ たろう">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">電話番号 <span class="required">*</span></label>
+          <input type="tel" id="phone" name="phone" required placeholder="09012345678">
+        </div>
+
+        <div class="form-group">
+          <label for="email">メールアドレス <span class="required">*</span></label>
+          <input type="email" id="email" name="email" required placeholder="mail@example.">
+        </div>
+
+        <div class="form-group">
+          <label for="address">事業所の住所 <span class="required">*</span></label>
+          <input type="text" id="address" name="address" required placeholder="郵便番号からご記入ください">
+        </div>
+
+        <div class="form-group">
+          <label for="chat">チャット連絡をご希望の場合</label>
+          <input type="text" id="chat" name="chat" placeholder="【対応可能ツール】Facebook Messenger｜ChatWork">
+        </div>
+
+        <div class="form-group">
+          <label for="request-type">ご希望内容 <span class="required">*</span></label>
+          <select id="request-type" name="request-type" required>
+            <option value="" disabled selected>選択してください</option>
+            <option value="new">新規制作</option>
+            <option value="renewal">リニューアル</option>
+            <option value="operation">運用改善・施策提案</option>
+            <option value="quote">見積もり希望</option>
+            <option value="contract">契約中プランの相談</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="service">ご希望のサービス <span class="required">*</span></label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>今回お問い合わせ目的を選択してください</option>
+            <option value="ec-shopify">ECサイト構築について（Shopify / オリジナル開発）</option>
+            <option value="ec-growth">ECグロースサポート（月額運用）</option>
+            <option value="marketplace">マーケットプレイス出店支援（Amazon / 楽天）</option>
+            <option value="lp">ランディングページ制作</option>
+            <option value="ad">広告運用代行</option>
+            <option value="crm">CRM支援（LINE / メール）</option>
+            <option value="ab-test">ABテスト関連（簡易パック / Proパック）</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="deadline">ご希望納期</label>
+          <input type="text" id="deadline" name="deadline" placeholder="例：3ヶ月以内、○月頃など">
+        </div>
+
+        <div class="form-group">
+          <label for="budget">ご予算と目安</label>
+          <input type="text" id="budget" name="budget" placeholder="例：LP制作予算30万円">
+        </div>
+
+        <div class="form-group">
+          <label for="product">商品名称 <span class="required">*</span></label>
+          <input type="text" id="product" name="product" required placeholder="ホワイトニング　歯磨き粉">
+        </div>
+
+        <div class="form-group">
+          <label for="product-url">商品情報URL</label>
+          <input type="url" id="product-url" name="product-url" placeholder="https://">
+        </div>
+
+        <div class="form-group">
+          <label for="sales-info">販売をお考えの商品・サービス情報</label>
+          <textarea id="sales-info" name="sales-info" rows="3" placeholder="商品URLまたは商品情報を記入"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="message">ご質問・ご要望</label>
+          <textarea id="message" name="message" rows="4" placeholder="お問い合わせ内容"></textarea>
+        </div>
+
+        <div class="form-group privacy-policy">
+          <label>
+            <input type="checkbox" id="privacy-agree" name="privacy-agree" required>
+            個人情報の取り扱いについて
+            <a href="/privacy-policy/" target="_blank">プライバシーポリシー</a>をご一読ください。
+          </label>
+        </div>
+
+        <div class="form-group submit-container">
+          <button type="submit" class="btn-submit">内容を送信する</button>
+        </div>
+      </form>
+    </div>
   </main>
 </body>
 </html>
