@@ -176,6 +176,21 @@ body {
 }
 
 /* ヘッダー */
+.holiday-notice {
+  margin: 0;
+  padding: 8px var(--container-padding);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  font-size: 1.4rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.holiday-notice span {
+  display: inline-block;
+  max-width: 100%;
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -316,10 +331,10 @@ body {
 .mobile-menu {
   display: block;
   position: fixed;
-  top: var(--header-height-mobile);
+  top: var(--mobile-menu-top, var(--header-height-mobile));
+  bottom: 0;
   left: 0;
   width: 100%;
-  height: calc(100vh - var(--header-height-mobile));
   background-color: var(--color-primary);
   z-index: 9999;
   overflow-y: auto;
