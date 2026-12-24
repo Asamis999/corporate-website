@@ -65,6 +65,7 @@ async function deploy(siteRoot, cfProject) {
       --exclude='node_modules' \
       --exclude='.git' \
       --exclude='admin-tool' \
+      --exclude='/recruit/' \
       --exclude='.wranglerignore' \
       --exclude='netlify.toml' \
       --exclude='netlify/' \
