@@ -948,6 +948,11 @@
    * UI共通処理
    * ==================================== */
 
+  function positionMobileMenu(mobileMenu, toggle) {
+    const header = toggle.closest('.site-header');
+    mobileMenu.style.setProperty('--mobile-menu-top', `${header.getBoundingClientRect().bottom}px`);
+  }
+
   function toggleMobileMenuFromToggle(toggle) {
     if (!toggle) return;
     const mobileMenu = document.getElementById('mobile-menu');
@@ -968,6 +973,7 @@
       mobileMenu.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       document.body.classList.add('menu-open');
+      positionMobileMenu(mobileMenu, toggle);
       toggle.classList.add('is-active');
       toggle.classList.add('active');
     }
@@ -1024,9 +1030,9 @@
 
     // リサイズ時の処理（PCサイズになった時にモバイルメニューを閉じる）
     window.addEventListener('resize', function() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuToggle = document.querySelector('.mobile-menu-toggle');
       if (window.innerWidth > 992) {
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuToggle = document.querySelector('.mobile-menu-toggle');
         if (mobileMenu) {
           mobileMenu.setAttribute('hidden', '');
           mobileMenu.classList.add('hidden');
@@ -1038,6 +1044,8 @@
         }
         document.body.style.overflow = '';
         document.body.classList.remove('menu-open');
+      } else if (mobileMenu && menuToggle && !mobileMenu.hidden) {
+        positionMobileMenu(mobileMenu, menuToggle);
       }
     });
   }
